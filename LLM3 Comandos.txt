@@ -1,0 +1,28 @@
+Depois de compilar
+bash
+
+cargo build --release
+./target/release/llamafile-builder
+
+cargo build --release ./target/release/llamafile-builder
+
+Saída esperada:
+text
+
+<projeto>/output/Qwen-Coder-0.5B.llamafile
+
+E para executar:
+bash
+
+sh ./Qwen-Coder-0.5B.llamafile --server
+sh -c /output/Qwen-Coder-0.5B.llamafile
+unzip -p ./output/Qwen-Coder-0.5B.llamafile .args
+sh -c ./output/Qwen-Coder-0.5B.llamafile
+sh -c ./output/build/Qwen-Coder-0.5B.llamafile
+unzip -p ./output/build/Qwen-Coder-0.5B.llamafile .args
+
+sh ./Qwen-Coder-0.5B.llamafile
+
+
+
+Se o problema do .args não ser lido persistir, rode unzip -p <projeto>/output/Qwen-Coder-0.5B.llamafile .args e me mande o resultado — isso confirma se o empacotamento está correto antes de investigarmos o lado do llamafile.

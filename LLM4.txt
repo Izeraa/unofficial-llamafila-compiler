@@ -1,0 +1,51 @@
+Compilação somente CPU.
+Sem CUDA ou Vulkan, para evitar consumo desnecessário.
+Compilação com CMake.
+Apenas 2 tarefas paralelas para não sobrecarregar a RAM.
+Instalação em ~/Aplicativos/llama.cpp.
+
+
+===========================================================================
+
+llamafile v0.10.6 - run LLMs locally
+
+usage: llamafile -m MODEL.gguf [options]
+
+modes:
+  (default)   combined TUI chat + HTTP server
+  --server    HTTP server only (OpenAI-compatible API)
+  --chat      TUI chat only (no server)
+  --cli       single prompt/response (requires -p)
+
+llamafile options:
+  --gpu MODE       GPU backend (auto, nvidia, amd, apple, disable)
+  --nologo         suppress the startup logo
+  --ascii          use ASCII art instead of Unicode for logo
+  --unsecure       disable pledge() sandboxing (Linux/OpenBSD)
+  --confine-reads  restrict server file reads to the weights dirs
+  --verbose        enable verbose logging
+  --version        show version information
+  --help           show this help
+
+llamafile also accepts all llama.cpp options (e.g. -m, -p, -c, -t,
+--temp, --top-k, --top-p, --repeat-penalty, -ngl, --port, ...).
+Run `llamafile --help` for the full categorized list, or add --help
+to a mode for mode-specific options:
+  llamafile --server --help
+  llamafile --chat --help
+  llamafile --cli --help
+
+examples:
+  llamafile -m model.gguf
+  llamafile -m model.gguf --server --port 8080
+  llamafile -m model.gguf --chat
+  llamafile -m model.gguf --cli -p "explain quantum computing"
+
+
+==============================================================
+
+sudo wget -O /usr/bin/ape https://cosmo.zip/pub/cosmos/bin/ape-$(uname -m).elf
+
+  sudo chmod +x /usr/bin/ape
+   sudo sh -c "echo ':APE:M::MZqFpD::/usr/bin/ape:' >/proc/sys/fs/binfmt_misc/register"
+   sudo sh -c "echo ':APE-jart:M::jartsr::/usr/bin/ape:' >/proc/sys/fs/binfmt_misc/register"

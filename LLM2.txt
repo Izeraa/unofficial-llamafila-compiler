@@ -1,0 +1,50 @@
+
+==================================================================
+# Entra na pasta do projeto
+
+
+§1.00: COMANDO :	
+					cargo new llamafile-builder
+§2.00: COMANDO :	
+					cd llamafile-builder
+					cargo add dirs
+					cargo add ureq@2.12
+§3.00: COMANDO : 
+					cargo clean
+					cargo build --release
+					cargo run --release
+
+
+/home/SEU_USUARIO/Aplicativos/llamafile/
+
+=================================================================
+# Entra na pasta do projeto
+
+=================================================================
+3. Configurar as Dependências (Cargo.toml)
+
+O seu código utiliza duas crates externas: dirs (para achar a pasta home) e ureq (para download HTTP). Abra o arquivo Cargo.toml (gerado automaticamente) e adicione-as na seção [dependencies].
+
+O arquivo deve ficar parecido com isso:
+toml
+
+[package]
+name = "cargo"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+dirs = "6"
+ureq = "2"
+
+Dica: Você pode rodar cargo add dirs ureq no terminal dentro da pasta do projeto para adicionar as versões mais recentes automaticamente.
+4. Substituir o Código
+
+Copie todo o conteúdo do seu arquivo main.rs original e cole substituindo o conteúdo do arquivo src/main.rs que o cargo new criou.
+5. Compilar e Executar
+
+Agora você tem duas opções:
+
+Para testar rapidamente (Modo Debug):
+
+cargo run
